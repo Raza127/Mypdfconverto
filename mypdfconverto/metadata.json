@@ -1,0 +1,6 @@
+{
+  "name": "MyPDFConverto",
+  "description": "Fast, private, zero-upload PDF converter and document studio for mypdfconverto.com. Merge, split, compress, convert, watermark, and extract PDFs directly in your browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

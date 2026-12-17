@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth architectural settling transitions */
+.ease-settle {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes settleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelSwap {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes resultReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroGridDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-16px, -16px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroAuraPulse {
+  0%, 100% {
+    opacity: 0.22;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.38;
+    transform: translate3d(18px, -10px, 0) scale(1.06);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(340px);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-settle-in {
+  animation: settleIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-panel-swap {
+  animation: panelSwap 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-result-reveal {
+  animation: resultReveal 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-grid-drift {
+  animation: heroGridDrift 22s ease-in-out infinite;
+}
+
+.animate-hero-aura {
+  animation: heroAuraPulse 9s ease-in-out infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 2.8s ease-in-out infinite;
+}
+
+@keyframes pdfFanSheet1 {
+  0%, 100% {
+    transform: translate3d(-16px, 6px, 0) rotate(-9deg);
+  }
+  50% {
+    transform: translate3d(10px, -2px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes pdfFanSheet2 {
+  0%, 100% {
+    transform: translate3d(-4px, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(18px, 0, 0) rotate(2deg);
+  }
+}
+
+@keyframes pdfFanSheet3 {
+  0%, 100% {
+    transform: translate3d(8px, -6px, 0) rotate(6deg);
+  }
+  50% {
+    transform: translate3d(26px, 2px, 0) rotate(0deg);
+  }
+}
+
+@keyframes pdfPageFlip {
+  0%, 15% {
+    transform: perspective(600px) rotateY(0deg);
+    opacity: 1;
+  }
+  45%, 65% {
+    transform: perspective(600px) rotateY(-22deg) translate3d(-6px, -2px, 0);
+    opacity: 0.96;
+  }
+  85%, 100% {
+    transform: perspective(600px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pdfSigStroke {
+  0%, 10% {
+    stroke-dashoffset: 320;
+    opacity: 0.25;
+  }
+  65%, 100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes pdfPenGlide {
+  0%, 10% {
+    opacity: 0;
+    transform: translate3d(0px, 8px, 0) rotate(-18deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(10px, 6px, 0) rotate(-12deg);
+  }
+  38% {
+    transform: translate3d(52px, -6px, 0) rotate(-6deg);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(108px, 2px, 0) rotate(-10deg);
+  }
+  72%, 100% {
+    opacity: 0;
+    transform: translate3d(122px, -10px, 0) rotate(-16deg);
+  }
+}
+
+@keyframes pdfStampPop {
+  0%, 58% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-8deg);
+  }
+  74% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-4deg);
+  }
+  84%, 100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
+}
+
+@keyframes pdfLockShackle {
+  0%, 20% {
+    transform: translateY(-6px);
+  }
+  45%, 100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes pdfPulseRing {
+  0%, 35% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  55% {
+    opacity: 0.6;
+    transform: scale(1.15);
+  }
+  85%, 100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes pdfBarShrink {
+  0%, 18% {
+    transform: scaleX(1);
+  }
+  72%, 100% {
+    transform: scaleX(0.18);
+  }
+}
+
+@keyframes pdfProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-pdf-fan-1 {
+  animation: pdfFanSheet1 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pdf-fan-2 {
+  animation: pdfFanSheet2 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pdf-fan-3 {
+  animation: pdfFanSheet3 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pdf-flip {
+  transform-origin: left center;
+  animation: pdfPageFlip 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pdf-sig {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: pdfSigStroke 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-pdf-pen {
+  animation: pdfPenGlide 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-pdf-stamp {
+  animation: pdfStampPop 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pdf-shackle {
+  animation: pdfLockShackle 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pdf-pulse-ring {
+  animation: pdfPulseRing 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pdf-shrink {
+  transform-origin: left center;
+  animation: pdfBarShrink 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite alternate;
+}
+
+.animate-pdf-progress {
+  transform-origin: left center;
+  animation: pdfProgressFill 4.2s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
